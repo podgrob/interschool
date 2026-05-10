@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inter School | Вход и регистрация</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="landing-page">
+<main class="landing-shell">
+    <section class="hero-panel hero-panel--brand panel-card">
+        <div class="hero-panel__copy">
+            <p class="eyebrow">Интерактивная онлайн-школа нового потока</p>
+            <h1>Inter School</h1>
+            <p class="lead-copy">
+                Платные курсы, обучение по модулям, отдельные роли для преподавателей и студентов,
+                общая статистика школы, акции, розыгрыши и много точек взаимодействия внутри одного живого интерфейса.
+            </p>
+        </div>
+
+        <div class="hero-metrics">
+            <article class="metric-tile">
+                <span>Платные треки</span>
+                <strong>3 активных</strong>
+                <p>Дизайн, аналитика и выступления уже продаются внутри платформы.</p>
+            </article>
+            <article class="metric-tile">
+                <span>Модули</span>
+                <strong>7 больших блоков</strong>
+                <p>Каждый курс разбит на модули и уроки, а прогресс считается автоматически.</p>
+            </article>
+            <article class="metric-tile">
+                <span>Интерактив</span>
+                <strong>Акции и розыгрыш</strong>
+                <p>Промокоды, колесо призов, посты сообщества и голосования прямо в кабинете.</p>
+            </article>
+        </div>
+
+        <div class="feature-ribbon">
+            <article class="feature-ribbon__card">
+                <span class="feature-ribbon__label">Для преподавателей</span>
+                <strong>Создание платных курсов</strong>
+                <p>Добавляйте новые курсы, собирайте модули, задавайте стоимость и следите за продажами.</p>
+            </article>
+            <article class="feature-ribbon__card">
+                <span class="feature-ribbon__label">Для студентов</span>
+                <strong>Покупка и прогресс</strong>
+                <p>Покупайте курсы, отмечайте уроки, копите XP и забирайте бонусы за завершение.</p>
+            </article>
+            <article class="feature-ribbon__card">
+                <span class="feature-ribbon__label">Для школы</span>
+                <strong>Общая статистика</strong>
+                <p>Смотрите выручку, загрузку курсов, активность сообщества и средний прогресс.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="auth-panel panel-card">
+        <div class="auth-panel__top">
+            <p class="eyebrow">Вход в платформу</p>
+            <h2>Открой свой кабинет</h2>
+            <p class="section-copy">
+                Зарегистрируйтесь как преподаватель или студент, либо зайдите в готовый демо-аккаунт и сразу посмотрите систему в работе.
+            </p>
+        </div>
+
+        <div class="auth-toggle" role="tablist" aria-label="Формы авторизации">
+            <button class="toggle-pill is-active" type="button" data-auth-tab="login">Вход</button>
+            <button class="toggle-pill" type="button" data-auth-tab="register">Регистрация</button>
+        </div>
+
+        <section class="auth-card is-active" data-auth-panel="login">
+            <form id="loginForm" class="stack-form">
+                <label class="field">
+                    <span>Email</span>
+                    <input type="email" id="loginEmail" placeholder="you@inter.school" autocomplete="email">
+                </label>
+
+                <label class="field">
+                    <span>Пароль</span>
+                    <input type="password" id="loginPassword" placeholder="Минимум 5 символов" autocomplete="current-password">
+                </label>
+
+                <button class="primary-button" type="submit">Войти в Inter School</button>
+            </form>
+        </section>
+
+        <section class="auth-card" data-auth-panel="register">
+            <form id="registerForm" class="stack-form">
+                <div class="field-grid">
+                    <label class="field">
+                        <span>Имя</span>
+                        <input type="text" id="registerName" placeholder="Например, Алина">
+                    </label>
+
+                    <label class="field">
+                        <span>Роль</span>
+                        <select id="registerRole">
+                            <option value="student">Студент</option>
+                            <option value="teacher">Преподаватель</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label class="field">
+                    <span>Email</span>
+                    <input type="email" id="registerEmail" placeholder="you@inter.school" autocomplete="email">
+                </label>
+
+                <label class="field">
+                    <span>Пароль</span>
+                    <input type="password" id="registerPassword" placeholder="Минимум 5 символов" autocomplete="new-password">
+                </label>
+
+                <button class="primary-button" type="submit">Создать аккаунт</button>
+            </form>
+        </section>
+
+        <div class="demo-box">
+            <div>
+                <p class="mini-label">Быстрый просмотр</p>
+                <strong>Демо-вход без регистрации</strong>
+            </div>
+            <div class="demo-actions">
+                <button class="secondary-button secondary-button--compact" type="button" id="demoStudentButton">Как студент</button>
+                <button class="secondary-button secondary-button--compact" type="button" id="demoTeacherButton">Как преподаватель</button>
+            </div>
+        </div>
+
+        <div class="demo-credentials">
+            <article class="mini-note">
+                <span>Студент</span>
+                <strong>student@interschool.demo</strong>
+                <p>Пароль: <code>student123</code></p>
+            </article>
+            <article class="mini-note">
+                <span>Преподаватель</span>
+                <strong>teacher@interschool.demo</strong>
+                <p>Пароль: <code>teacher123</code></p>
+            </article>
+        </div>
+
+        <p class="status-line" id="authStatus">
+            Все данные хранятся локально в браузере: это рабочий фронтенд-прототип без серверной части.
+        </p>
+    </section>
+</main>
+
+<script src="app.js"></script>
+<script src="login.js"></script>
+</body>
+</html>

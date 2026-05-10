@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inter School | Кабинет</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+<div class="dashboard-shell">
+    <header class="masthead panel-card">
+        <div class="masthead__copy">
+            <p class="eyebrow">Платформа Inter School</p>
+            <h1>Inter School</h1>
+            <p class="section-copy" id="welcomeCopy"></p>
+        </div>
+
+        <div class="masthead__actions">
+            <div class="profile-pill">
+                <span id="profileRole"></span>
+                <strong id="profileName"></strong>
+            </div>
+
+            <div class="button-row" id="headerActionRow"></div>
+
+            <button class="secondary-button secondary-button--compact" id="logoutButton" type="button">Выйти</button>
+        </div>
+    </header>
+
+    <section class="spotlight-grid">
+        <article class="panel-card spotlight-card spotlight-card--hero" id="roleSpotlight"></article>
+        <article class="panel-card spotlight-card" id="schoolSnapshot"></article>
+        <article class="panel-card spotlight-card" id="nextActions"></article>
+    </section>
+
+    <nav class="dash-tabs" aria-label="Разделы платформы">
+        <button class="dash-tab is-active" type="button" data-tab="overview">Обзор</button>
+        <button class="dash-tab" type="button" data-tab="courses">Курсы</button>
+        <button class="dash-tab" type="button" data-tab="stats">Статистика</button>
+        <button class="dash-tab" type="button" data-tab="community">Сообщество</button>
+        <button class="dash-tab" type="button" data-tab="promos">Акции</button>
+        <button class="dash-tab" type="button" data-tab="workspace">Рабочая зона</button>
+    </nav>
+
+    <section class="tab-panel is-active" data-panel="overview">
+        <div class="board-grid board-grid--overview">
+            <section class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <p class="mini-label">Сводка по школе</p>
+                        <h2>Главные цифры</h2>
+                    </div>
+                </div>
+                <div class="metric-grid" id="overviewMetrics"></div>
+            </section>
+
+            <section class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <p class="mini-label">Живая лента</p>
+                        <h2>Последние действия</h2>
+                    </div>
+                </div>
+                <div class="activity-stream" id="activityFeed"></div>
+            </section>
+
+            <section class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <p class="mini-label">Ближайшие окна</p>
+                        <h2>События и эфиры</h2>
+                    </div>
+                </div>
+                <div class="event-grid" id="eventGrid"></div>
+            </section>
+        </div>
+    </section>
+
+    <section class="tab-panel" data-panel="courses">
+        <div class="board-grid board-grid--courses">
+            <section class="panel-card">
+                <div class="panel-head panel-head--split">
+                    <div>
+                        <p class="mini-label">Каталог</p>
+                        <h2>Оплачиваемые курсы</h2>
+                    </div>
+                    <div class="filter-row" id="courseToolbar"></div>
+                </div>
+                <div class="course-grid" id="courseGrid"></div>
+            </section>
+
+            <aside class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <p class="mini-label">Фокус</p>
+                        <h2>Что открыть следующим</h2>
+                    </div>
+                </div>
+                <div class="stack-list" id="courseRail"></div>
+            </aside>
+        </div>
+    </section>
+
+    <section class="tab-panel" data-panel="stats">
+        <div class="board-grid board-grid--stats">
+            <section class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <p class="mini-label">Общая аналитика</p>
+                        <h2>Сухих таблиц здесь не будет</h2>
+                    </div>
+                </div>
+                <div class="metric-grid" id="statsCards"></div>
+            </section>
+
+            <section class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <p class="mini-label">Продажи и прогресс</p>
+                        <h2>Курсы по темпу</h2>
+                    </div>
+                </div>
+                <div class="bar-stack" id="salesBars"></div>
+            </section>
+
+            <section class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <p class="mini-label">Разрез по модулям</p>
+                        <h2>Где сильное вовлечение</h2>
+                    </div>
+                </div>
+                <div class="heat-grid" id="moduleHeatmap"></div>
+            </section>
+
+            <section class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <p class="mini-label">Инсайты</p>
+                        <h2>Что видно по данным</h2>
+                    </div>
+                </div>
+                <div class="insight-grid" id="comparisonGrid"></div>
+            </section>
+        </div>
+    </section>
+
+    <section class="tab-panel" data-panel="community">
+        <div class="board-grid board-grid--community">
+            <section class="panel-card">
+                <div class="panel-head panel-head--split">
+                    <div>
+                        <p class="mini-label">Сообщество</p>
+                        <h2>Лента школы</h2>
+                    </div>
+                    <div class="button-row" id="communityComposer"></div>
+                </div>
+                <div class="post-grid" id="postFeed"></div>
+            </section>
+
+            <section class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <p class="mini-label">Опросы</p>
+                        <h2>Голос студентов</h2>
+                    </div>
+                </div>
+                <div class="poll-grid" id="pollGrid"></div>
+            </section>
+
+            <section class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <p class="mini-label">Лига потока</p>
+                        <h2>Рейтинг активности</h2>
+                    </div>
+                </div>
+                <div class="leaderboard-grid" id="leaderboardGrid"></div>
+            </section>
+        </div>
+    </section>
+
+    <section class="tab-panel" data-panel="promos">
+        <div class="board-grid board-grid--promos">
+            <section class="panel-card">
+                <div class="panel-head panel-head--split">
+                    <div>
+                        <p class="mini-label">Акции</p>
+                        <h2>Промокоды и предложения</h2>
+                    </div>
+                    <div class="button-row" id="promoActionRow"></div>
+                </div>
+                <div class="offer-grid" id="campaignGrid"></div>
+            </section>
+
+            <section class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <p class="mini-label">Мои бонусы</p>
+                        <h2>Кошелек скидок и призов</h2>
+                    </div>
+                </div>
+                <div class="coupon-grid" id="couponWallet"></div>
+            </section>
+
+            <section class="panel-card panel-card--raffle">
+                <div class="panel-head">
+                    <div>
+                        <p class="mini-label">Розыгрыш</p>
+                        <h2>Колесо Inter School</h2>
+                    </div>
+                </div>
+                <div id="raffleZone"></div>
+            </section>
+
+            <section class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <p class="mini-label">История бонусов</p>
+                        <h2>Что уже забрали</h2>
+                    </div>
+                </div>
+                <div class="stack-list" id="rewardHistory"></div>
+            </section>
+        </div>
+    </section>
+
+    <section class="tab-panel" data-panel="workspace">
+        <div class="board-grid board-grid--workspace">
+            <section class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <p class="mini-label">Личная зона</p>
+                        <h2>Что держать в фокусе</h2>
+                    </div>
+                </div>
+                <div class="metric-grid" id="workspaceSummary"></div>
+            </section>
+
+            <section class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <p class="mini-label">Следующие шаги</p>
+                        <h2>Рабочая карта</h2>
+                    </div>
+                </div>
+                <div class="insight-grid" id="workspaceGrid"></div>
+            </section>
+
+            <section class="panel-card">
+                <div class="panel-head">
+                    <div>
+                        <p class="mini-label">Поддержка</p>
+                        <h2>Еще окна и полезные зоны</h2>
+                    </div>
+                </div>
+                <div class="support-grid" id="supportGrid"></div>
+            </section>
+        </div>
+    </section>
+</div>
+
+<div class="modal-shell" id="appModal" hidden>
+    <div class="modal-backdrop" data-action="close-modal"></div>
+    <div class="modal-card" role="dialog" aria-modal="true">
+        <button class="modal-close" type="button" data-action="close-modal" aria-label="Закрыть">×</button>
+        <div id="modalContent"></div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>
